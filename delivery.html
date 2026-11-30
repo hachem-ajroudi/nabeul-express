@@ -35,6 +35,7 @@
                     <a class="navbar-item" href="#services">Services</a>
                     <a class="navbar-item" href="#tarifs">Tarifs</a>
                     <a class="navbar-item" href="#contact">Contact</a>
+                    <a class="navbar-item" href="#demande">Commander</a>
                 </div>
             </div>
         </div>
@@ -55,7 +56,7 @@
                     avec rapidité et professionnalisme.
                 </p>
 
-                <a href="#contact" class="button is-warning is-medium">
+                <a href="#demande" class="button is-warning is-medium">
                     <i class="fa-solid fa-motorcycle"></i>
                     &nbsp; Demander une livraison
                 </a>
@@ -148,6 +149,109 @@
 
     
 <!-- Contact -->
+
+<!-- Formulaire de demande de livraison -->
+<section class="section delivery-form-section" id="demande">
+    <div class="container">
+
+        <div class="has-text-centered mb-6">
+            <h2 class="title is-2">Demander une livraison</h2>
+            <p class="subtitle">
+                Remplissez le formulaire et contactez-nous directement.
+            </p>
+        </div>
+
+        <div class="columns is-centered">
+            <div class="column is-7">
+
+                <div class="delivery-form-card">
+
+                    <form id="deliveryForm">
+
+                        <div class="field">
+                            <label class="label">Nom complet *</label>
+                            <div class="control has-icons-left">
+                                <input class="input"
+                                       type="text"
+                                       id="clientName"
+                                       placeholder="Votre nom complet"
+                                       required>
+                                <span class="icon is-small is-left">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label">Téléphone *</label>
+                            <div class="control has-icons-left">
+                                <input class="input"
+                                       type="tel"
+                                       id="clientPhone"
+                                       placeholder="Votre numéro"
+                                       required>
+                                <span class="icon is-small is-left">
+                                    <i class="fa-solid fa-phone"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label">Adresse de livraison *</label>
+                            <div class="control has-icons-left">
+                                <input class="input"
+                                       type="text"
+                                       id="clientAddress"
+                                       placeholder="Votre adresse complète"
+                                       required>
+                                <span class="icon is-small is-left">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label">Type de service *</label>
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select id="deliveryType" required>
+                                        <option value="">Choisir un service</option>
+                                        <option>Livraison à domicile</option>
+                                        <option>Transport de colis</option>
+                                        <option>Livraison commerciale</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label">Détails supplémentaires</label>
+                            <div class="control">
+                                <textarea class="textarea"
+                                          id="clientDetails"
+                                          placeholder="Décrivez votre demande..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="field mt-5">
+                            <button type="submit"
+                                    class="button is-warning is-fullwidth is-medium">
+                                <i class="fa-brands fa-whatsapp"></i>
+                                &nbsp; Envoyer ma demande
+                            </button>
+                        </div>
+
+                        <p class="form-note has-text-centered">
+                            Vos informations seront envoyées par WhatsApp.
+                        </p>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 <section class="section" id="contact">
     <div class="container has-text-centered">
         <h2 class="title is-2">Contactez-nous</h2>
@@ -188,5 +292,34 @@
         </div>
     </footer>
 
+<script>
+document.getElementById("deliveryForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("clientName").value.trim();
+    const phone = document.getElementById("clientPhone").value.trim();
+    const address = document.getElementById("clientAddress").value.trim();
+    const service = document.getElementById("deliveryType").value;
+    const details = document.getElementById("clientDetails").value.trim();
+
+    const message =
+        "Bonjour Nabeul Express !\n\n" +
+        "Je souhaite demander une livraison.\n\n" +
+        "Nom : " + name + "\n" +
+        "Téléphone : " + phone + "\n" +
+        "Adresse : " + address + "\n" +
+        "Service : " + service + "\n" +
+        "Détails : " + (details || "Aucun détail supplémentaire");
+
+    const whatsappURL =
+        "https://wa.me/21690646026?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+});
+</script>
+</body>
+</html>
 </body>
 </html>
