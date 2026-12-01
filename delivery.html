@@ -385,6 +385,17 @@
         </div>
     </footer>
 
+    <!-- Bouton Retour en haut -->
+    <button id="backToTop"
+            class="back-to-top"
+            type="button"
+            title="Retour en haut"
+            aria-label="Retour en haut">
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+    </button>
+
     <!-- JavaScript WhatsApp -->
     <script>
         document.getElementById("deliveryForm").addEventListener("submit", function(event) {
@@ -410,6 +421,30 @@
                 "https://wa.me/21690646026?text=" + encodeURIComponent(message);
 
             window.open(whatsappURL, "_blank");
+
+        });
+    </script>
+
+    <!-- JavaScript Retour en haut -->
+    <script>
+        const backToTop = document.getElementById("backToTop");
+
+        window.addEventListener("scroll", function() {
+
+            if (window.scrollY > 300) {
+                backToTop.style.display = "flex";
+            } else {
+                backToTop.style.display = "none";
+            }
+
+        });
+
+        backToTop.addEventListener("click", function() {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
 
         });
     </script>
