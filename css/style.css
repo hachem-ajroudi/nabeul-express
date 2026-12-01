@@ -3,58 +3,91 @@
    GENERAL
 ========================= */
 
+:root {
+    --orange: #FF7A00;
+    --orange-hover: #E66D00;
+    --blue: #183B56;
+    --light-blue: #EAF5FF;
+    --background: #F7FAFC;
+    --white: #FFFFFF;
+    --text: #243746;
+    --text-light: #64748B;
+    --border: #DCE6EF;
+}
+
 html {
     scroll-behavior: smooth;
 }
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #ffffff;
-    color: #222222;
+    background-color: var(--background);
+    color: var(--text);
 }
 
 .accent-text {
-    color: #ff9f1c;
+    color: var(--orange);
 }
 
 .brand-logo {
     font-size: 1.5rem;
     font-weight: bold;
     letter-spacing: 2px;
+    color: var(--blue);
 }
 
 .brand-logo span {
-    color: #ff9f1c;
+    color: var(--orange);
 }
 
 /* =========================
-   HERO SECTION
+   NAVBAR
+========================= */
+
+.navbar {
+    background-color: var(--white);
+    box-shadow: 0 2px 12px rgba(24, 59, 86, 0.08);
+}
+
+.navbar-item,
+.navbar-link {
+    color: var(--blue);
+}
+
+.navbar-item:hover,
+.navbar-link:hover {
+    background-color: var(--light-blue);
+    color: var(--orange);
+}
+
+/* =========================
+   HERO PORTFOLIO
 ========================= */
 
 .portfolio-hero {
-    background-color: #111111;
-    color: #ffffff;
+    background-color: var(--light-blue);
+    color: var(--text);
     min-height: 500px;
 }
 
 .portfolio-hero .title {
-    color: #ffffff;
+    color: var(--blue);
     line-height: 1.2;
 }
 
 .portfolio-hero .subtitle {
-    color: #cccccc;
+    color: var(--text-light);
 }
 
 .eyebrow {
-    color: #ff9f1c;
+    color: var(--orange);
     font-weight: bold;
     letter-spacing: 3px;
     margin-bottom: 20px;
 }
 
 .intro-text {
-    color: #cccccc;
+    color: var(--text-light);
     font-size: 1.1rem;
     line-height: 1.8;
     margin-bottom: 30px;
@@ -68,18 +101,33 @@ body {
     width: 250px;
     height: 250px;
     border-radius: 50%;
-    background-color: #ff9f1c;
-    color: #111111;
-
+    background-color: var(--orange);
+    color: var(--white);
     display: flex;
     align-items: center;
     justify-content: center;
-
     font-size: 5rem;
     font-weight: bold;
-
     margin: auto;
-    border: 8px solid #333333;
+    border: 8px solid var(--white);
+}
+
+.profile-image {
+    width: 220px;
+    height: 220px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--orange);
+    box-shadow: 0 0 25px rgba(24, 59, 86, 0.12);
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
 }
 
 /* =========================
@@ -91,16 +139,15 @@ body {
     font-weight: bold;
     margin-bottom: 30px;
     position: relative;
+    color: var(--blue);
 }
 
 .section-title::after {
     content: "";
     display: block;
-
     width: 60px;
     height: 4px;
-
-    background-color: #ff9f1c;
+    background-color: var(--orange);
     margin-top: 12px;
 }
 
@@ -108,20 +155,20 @@ body {
     max-width: 750px;
     font-size: 1.1rem;
     line-height: 1.9;
-    color: #666666;
+    color: var(--text-light);
 }
 
 .section-dark {
-    background-color: #111111;
-    color: #ffffff;
+    background-color: var(--light-blue);
+    color: var(--text);
 }
 
 .section-dark .section-title {
-    color: #ffffff;
+    color: var(--blue);
 }
 
 .section-dark .section-description {
-    color: #cccccc;
+    color: var(--text-light);
 }
 
 /* =========================
@@ -129,13 +176,12 @@ body {
 ========================= */
 
 .skill-card {
-    background-color: #1c1c1c;
-    border: 1px solid #333333;
+    background-color: var(--white);
+    border: 1px solid var(--border);
     border-radius: 12px;
-
     padding: 30px;
     height: 100%;
-
+    box-shadow: 0 8px 24px rgba(24, 59, 86, 0.06);
     transition: transform 0.3s ease;
 }
 
@@ -144,14 +190,14 @@ body {
 }
 
 .skill-card h3 {
-    color: #ff9f1c;
+    color: var(--blue);
     font-size: 1.2rem;
     font-weight: bold;
     margin-bottom: 12px;
 }
 
 .skill-card p {
-    color: #cccccc;
+    color: var(--text-light);
 }
 
 /* =========================
@@ -162,7 +208,9 @@ body {
     height: 100%;
     border-radius: 12px;
     overflow: hidden;
-
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(24, 59, 86, 0.06);
     transition: transform 0.3s ease;
 }
 
@@ -178,18 +226,294 @@ body {
    CONTACT
 ========================= */
 
+.contact-section {
+    background-color: var(--light-blue);
+    color: var(--text);
+}
+
+.contact-section .title {
+    color: var(--blue);
+}
+
+.contact-section .subtitle {
+    color: var(--text-light);
+}
+
+.contact-card {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(24, 59, 86, 0.06);
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.contact-item:last-child {
+    margin-bottom: 0;
+}
+
+.contact-icon {
+    width: 50px;
+    height: 50px;
+    background-color: var(--orange);
+    color: var(--white);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.contact-label {
+    color: var(--text-light);
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.contact-item a {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.contact-item a:hover {
+    color: var(--orange);
+}
+
 .contact-email {
     margin-top: 20px;
     font-weight: bold;
 }
 
 /* =========================
-   FOOTER
+   PORTFOLIO FOOTER
 ========================= */
 
 .portfolio-footer {
-    background-color: #080808;
-    color: #aaaaaa;
+    background-color: var(--blue);
+    color: #EAF5FF;
+}
+
+/* =========================
+   NABEUL EXPRESS PAGE
+========================= */
+
+.delivery-hero {
+    background-color: var(--light-blue);
+    color: var(--text);
+}
+
+.delivery-hero .title {
+    color: var(--blue);
+}
+
+.delivery-hero .title span {
+    color: var(--orange);
+}
+
+.delivery-hero .subtitle {
+    color: var(--text-light);
+}
+
+/* =========================
+   SERVICES AND PRICING
+========================= */
+
+.service-card,
+.pricing-card {
+    height: 100%;
+    background-color: var(--white);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(24, 59, 86, 0.06);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover,
+.pricing-card:hover {
+    transform: translateY(-8px);
+}
+
+.service-card .title,
+.pricing-card .title {
+    color: var(--blue);
+}
+
+.service-icon {
+    font-size: 40px;
+    color: var(--orange);
+    margin-bottom: 20px;
+}
+
+.pricing-section {
+    background-color: var(--light-blue);
+}
+
+.price {
+    font-size: 40px;
+    font-weight: bold;
+    color: var(--orange);
+    margin: 15px 0;
+}
+
+/* =========================
+   DELIVERY CONTACT NUMBER
+========================= */
+
+.contact-number {
+    margin: 25px auto 0;
+    padding: 25px;
+    max-width: 400px;
+    background-color: var(--white);
+    border: 1px solid var(--orange);
+    border-radius: 12px;
+    color: var(--text);
+}
+
+.contact-number h3 {
+    color: var(--blue);
+    font-size: 25px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.contact-number a {
+    color: var(--blue);
+    text-decoration: underline;
+}
+
+/* =========================
+   DELIVERY REQUEST FORM
+========================= */
+
+.delivery-form-section {
+    background-color: var(--light-blue);
+    color: var(--text);
+}
+
+.delivery-form-section .title {
+    color: var(--blue);
+}
+
+.delivery-form-section .subtitle {
+    color: var(--text-light);
+}
+
+.delivery-form-card {
+    background-color: var(--white);
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px rgba(24, 59, 86, 0.08);
+}
+
+.delivery-form-card .label {
+    color: var(--blue);
+}
+
+.delivery-form-card .input,
+.delivery-form-card .textarea,
+.delivery-form-card .select select {
+    background-color: var(--white);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.delivery-form-card .input::placeholder,
+.delivery-form-card .textarea::placeholder {
+    color: #94A3B8;
+}
+
+.delivery-form-card .input:focus,
+.delivery-form-card .textarea:focus,
+.delivery-form-card .select select:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 0.125em rgba(255, 122, 0, 0.15);
+}
+
+.delivery-form-card .select {
+    width: 100%;
+}
+
+.delivery-form-card .select select {
+    width: 100%;
+}
+
+.delivery-form-card .select:not(.is-multiple):not(.is-loading)::after {
+    border-color: var(--orange);
+}
+
+.delivery-form-card .button.is-warning {
+    background-color: var(--orange);
+    color: var(--white);
+    font-weight: bold;
+    border: none;
+}
+
+.delivery-form-card .button.is-warning:hover {
+    background-color: var(--orange-hover);
+}
+
+.form-note {
+    color: var(--text-light);
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* =========================
+   FOOTER NABEUL EXPRESS
+========================= */
+
+.custom-footer {
+    background-color: var(--blue);
+    color: #EAF5FF;
+}
+
+.custom-footer strong {
+    color: var(--white);
+}
+
+.custom-footer a {
+    color: #FFB366;
+}
+
+.custom-footer a:hover {
+    color: var(--white);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.button.is-warning {
+    background-color: var(--orange);
+    color: var(--white);
+    border: none;
+    font-weight: 600;
+}
+
+.button.is-warning:hover {
+    background-color: var(--orange-hover);
+    color: var(--white);
+}
+
+.button.is-info {
+    background-color: var(--blue);
+    color: var(--white);
+    border: none;
+}
+
+.button.is-info:hover {
+    background-color: #245675;
+    color: var(--white);
 }
 
 /* =========================
@@ -204,6 +528,10 @@ body {
 
     .portfolio-hero .title {
         font-size: 2.2rem;
+    }
+
+    .delivery-hero .title {
+        font-size: 2rem;
     }
 
     .section-title::after {
@@ -222,269 +550,11 @@ body {
         margin-top: 30px;
     }
 
-}
-/* Contact Section */
-.contact-section {
-    background-color: #111111;
-    color: white;
-}
-
-.contact-section .title {
-    color: white;
-}
-
-.contact-section .subtitle {
-    color: #bbbbbb;
-}
-
-.contact-card {
-    background-color: #1c1c1c;
-    padding: 30px;
-    border-radius: 15px;
-    border: 1px solid #333333;
-}
-
-.contact-item {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    margin-bottom: 25px;
-}
-
-.contact-item:last-child {
-    margin-bottom: 0;
-}
-
-.contact-icon {
-    width: 50px;
-    height: 50px;
-    background-color: #ff7a00;
-    color: white;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-}
-
-.contact-label {
-    color: #aaaaaa;
-    font-size: 14px;
-    margin-bottom: 5px;
-}
-
-.contact-item a {
-    color: white;
-    font-weight: 600;
-    text-decoration: none;
-}
-
-.contact-item a:hover {
-    color: #ff7a00;
-}
-.profile-image {
-    width: 220px;
-    height: 220px;
-    margin: 0 auto;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 4px solid #ff7a00;
-    box-shadow: 0 0 25px rgba(255, 122, 0, 0.25);
-}
-
-.profile-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-}
-
-/* ==============================
-   NABEUL EXPRESS PAGE
-============================== */
-
-.delivery-hero {
-    background: #111111;
-    color: white;
-}
-
-.delivery-hero .title {
-    color: white;
-}
-
-.delivery-hero .title span {
-    color: #ff7a00;
-}
-
-.delivery-hero .subtitle {
-    color: #cccccc;
-}
-
-.service-card,
-.pricing-card {
-    height: 100%;
-    background: #1c1c1c;
-    color: white;
-    border: 1px solid #333333;
-    border-radius: 12px;
-    transition: transform 0.3s ease;
-}
-
-.service-card:hover,
-.pricing-card:hover {
-    transform: translateY(-8px);
-}
-
-.service-card .title,
-.pricing-card .title {
-    color: white;
-}
-
-.service-icon {
-    font-size: 40px;
-    color: #ff7a00;
-    margin-bottom: 20px;
-}
-
-.pricing-section {
-    background: #151515;
-}
-
-.price {
-    font-size: 40px;
-    font-weight: bold;
-    color: #ff7a00;
-    margin: 15px 0;
-}
-
-.custom-footer {
-    background: #0b0b0b;
-    color: #cccccc;
-}
-
-.custom-footer strong {
-    color: white;
-}
-
-.custom-footer a {
-    color: #ff7a00;
-}
-
-/* Responsive design */
-@media screen and (max-width: 768px) {
-    .delivery-hero .title {
-        font-size: 2rem;
+    .delivery-form-card {
+        padding: 20px;
     }
 
     .navbar-menu.is-active {
         display: block;
-    }
-}
-
-.contact-number {
-    margin: 25px auto 0;
-    padding: 25px;
-    max-width: 400px;
-    background: #1c1c1c;
-    border: 1px solid #ff7a00;
-    border-radius: 12px;
-    color: white;
-}
-
-.contact-number h3 {
-    color: #ff7a00;
-    font-size: 25px;
-    font-weight: bold;
-    margin: 12px 0;
-}
-
-.contact-number a {
-    color: white;
-    text-decoration: underline;
-}
-
-/* ==============================
-   DELIVERY REQUEST FORM
-============================== */
-
-.delivery-form-section {
-    background-color: #111111;
-    color: white;
-}
-
-.delivery-form-section .title {
-    color: white;
-}
-
-.delivery-form-section .subtitle {
-    color: #bbbbbb;
-}
-
-.delivery-form-card {
-    background-color: #1c1c1c;
-    padding: 35px;
-    border-radius: 15px;
-    border: 1px solid #333333;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-}
-
-.delivery-form-card .label {
-    color: white;
-}
-
-.delivery-form-card .input,
-.delivery-form-card .textarea,
-.delivery-form-card .select select {
-    background-color: #292929;
-    color: white;
-    border: 1px solid #444444;
-    border-radius: 8px;
-}
-
-.delivery-form-card .input::placeholder,
-.delivery-form-card .textarea::placeholder {
-    color: #999999;
-}
-
-.delivery-form-card .input:focus,
-.delivery-form-card .textarea:focus,
-.delivery-form-card .select select:focus {
-    border-color: #ff7a00;
-    box-shadow: 0 0 0 0.125em rgba(255, 122, 0, 0.2);
-}
-
-.delivery-form-card .select {
-    width: 100%;
-}
-
-.delivery-form-card .select select {
-    width: 100%;
-}
-
-.delivery-form-card .select:not(.is-multiple):not(.is-loading)::after {
-    border-color: #ff7a00;
-}
-
-.delivery-form-card .button.is-warning {
-    background-color: #ff7a00;
-    color: white;
-    font-weight: bold;
-    border: none;
-}
-
-.delivery-form-card .button.is-warning:hover {
-    background-color: #e66d00;
-}
-
-.form-note {
-    color: #aaaaaa;
-    font-size: 13px;
-    margin-top: 15px;
-}
-
-@media screen and (max-width: 768px) {
-    .delivery-form-card {
-        padding: 20px;
     }
 }
