@@ -40,25 +40,68 @@ body {
     color: var(--orange);
 }
 
+
 /* =========================
-   NAVBAR
+   NAVBAR 
 ========================= */
 
 .navbar {
-    background-color: var(--white);
-    box-shadow: 0 2px 12px rgba(24, 59, 86, 0.08);
+    background-color: #183B56 !important;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
 }
 
-.navbar-item,
-.navbar-link {
-    color: var(--blue);
+.navbar .navbar-item,
+.navbar .navbar-link {
+    color: #FFFFFF !important;
+    background-color: transparent !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
 }
 
-.navbar-item:hover,
-.navbar-link:hover {
-    background-color: var(--light-blue);
-    color: var(--orange);
+.navbar .navbar-item:hover,
+.navbar .navbar-link:hover {
+    background-color: #245675 !important;
+    color: #FFB366 !important;
 }
+
+/* Logo */
+.navbar .brand-logo {
+    color: #FFFFFF !important;
+}
+
+.navbar .brand-logo span {
+    color: #FF9A3D !important;
+}
+
+/* Menu mobile */
+.navbar .navbar-menu {
+    background-color: #183B56 !important;
+}
+
+.navbar .navbar-burger {
+    color: #FFFFFF !important;
+}
+
+/* Liens actifs */
+.navbar .navbar-item.is-active,
+.navbar .navbar-link.is-active {
+    color: #FFB366 !important;
+    background-color: #245675 !important;
+}
+
+/* Forcer les couleurs sur téléphone en mode sombre */
+@media (prefers-color-scheme: dark) {
+    .navbar,
+    .navbar .navbar-menu {
+        background-color: #183B56 !important;
+    }
+
+    .navbar .navbar-item,
+    .navbar .navbar-link {
+        color: #FFFFFF !important;
+    }
+}
+
 
 /* =========================
    HERO PORTFOLIO
