@@ -632,3 +632,47 @@ body {
     background-color: #FF7A00;
     transform: translateY(-5px);
 }
+
+/* =========================
+   AMELIORATION VISIBILITE DES TITRES
+========================= */
+
+/* Titre principal du portfolio */
+.portfolio-hero .title {
+    color: #12334D !important;
+    font-weight: 800;
+    text-shadow: none;
+}
+
+/* Titre NABEUL EXPRESS */
+.delivery-hero .title {
+    color: #12334D !important;
+    font-weight: 800;
+    text-shadow: none;
+}
+
+/* Couleur orange du titre */
+.delivery-hero .title span {
+    color: #D95F00 !important;
+}
+
+/* Titres NOS SERVICES et NOS TARIFS */
+.section-title {
+    color: #12334D !important;
+    font-weight: 800;
+    text-shadow: none;
+}
+
+/* Garder les titres lisibles en mode sombre */
+@media (prefers-color-scheme: dark) {
+    .portfolio-hero .title,
+    .delivery-hero .title,
+    .section-title {
+        color: #12334D !important;
+    }
+
+    .delivery-hero .title span {
+        color: #D95F00 !important;
+    }
+}
+
